@@ -1,0 +1,14 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build.py
+      - run: python3 -m unittest discover -s tests
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: node tests/browser.mjs

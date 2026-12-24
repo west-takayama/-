@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ブリッジラジオ 00s</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ブリッジラジオ 00s｜2000年代生まれの雑談ポッドキャスト</title>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E4REXF05WE"></script>
@@ -18,32 +18,42 @@
 <meta name="google-site-verification" content="093cUHRjF6xnzBV9GE1C8rGVyCU7qL0CWpq1r99fnDg" />
 
 <!-- SEO -->
-<meta name="description" content="2000年代生まれのポッドキャスト。毎週水曜日配信。">
+<meta name="description" content="2000年代生まれの仲間たちが、日常の「違和感」や「愛おしさ」を言葉にする雑談ポッドキャスト。平均週2回配信。">
 <meta name="keywords" content="ポッドキャスト,ブリッジラジオ,00年代,Z世代,ラジオ,言語化">
+
+<!-- SCHEMA:START --><!-- SCHEMA:END -->
+<link rel="canonical" href="https://spectacular-cuchufli-3e84ee.netlify.app/">
 
 <!-- OGP（SNSシェア用） -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="ブリッジラジオ 00s">
-<meta property="og:description" content="2000年代生まれのポッドキャスト。毎週水曜日配信。">
-<meta property="og:url" content="https://spectacular-cuchufli-3e84ee.netlify.app">
+<meta property="og:description" content="2000年代生まれの仲間たちが、日常の「違和感」や「愛おしさ」を言葉にする雑談ポッドキャスト。平均週2回配信。">
+<meta property="og:url" content="https://spectacular-cuchufli-3e84ee.netlify.app/">
+<meta property="og:image" content="https://spectacular-cuchufli-3e84ee.netlify.app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ブリッジラジオ 00s のロゴ">
 <meta property="og:site_name" content="ブリッジラジオ 00s">
 <meta property="og:locale" content="ja_JP">
 
 <!-- Twitterカード -->
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://spectacular-cuchufli-3e84ee.netlify.app/share.jpg">
 <meta name="twitter:title" content="ブリッジラジオ 00s">
-<meta name="twitter:description" content="2000年代生まれのポッドキャスト。毎週水曜日配信。">
+<meta name="twitter:description" content="2000年代生まれの仲間たちが、日常の「違和感」や「愛おしさ」を言葉にする雑談ポッドキャスト。平均週2回配信。">
 
 <!-- PWA -->
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#FFD600">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ブリッジラジオ">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rounded+Mplus+1c:wght@400;500;700;800;900&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -107,10 +117,11 @@ html {
   border: none;
   color: var(--text-dim2);
   font-family: 'Rounded Mplus 1c', sans-serif;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.05em;
   cursor: pointer;
+  min-height: 44px;
   padding: 4px 12px;
   border-radius: 12px;
   transition: color 0.2s;
@@ -120,7 +131,7 @@ html {
 .nav-btn .icon { font-size: 20px; line-height: 1; }
 
 /* PAGES */
-.page { display: none; padding-bottom: 80px; }
+.page { display: none; padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 .page.active { display: block; }
 
 /* ===================== HOME ===================== */
@@ -128,7 +139,7 @@ html {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 20px;
+  padding: calc(16px + env(safe-area-inset-top)) 20px 16px;
   border-bottom: 1px solid rgba(255,214,0,0.12);
 }
 
@@ -186,7 +197,7 @@ html {
 }
 
 .logo-img {
-  width: 100%; max-width: 380px;
+  width: 100%; max-width: 380px; height: auto;
   filter: drop-shadow(0 0 32px rgba(255,214,0,0.5));
 }
 
@@ -512,31 +523,6 @@ html {
 .shop-btn:active { opacity: 0.8; }
 
 /* ===================== FAN ===================== */
-.fan-tabs {
-  display: flex; gap: 8px;
-  margin-bottom: 24px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-bottom: 4px;
-}
-.fan-tabs::-webkit-scrollbar { display: none; }
-
-.fan-tab {
-  flex-shrink: 0;
-  padding: 8px 18px;
-  border-radius: 20px;
-  font-family: 'Rounded Mplus 1c', sans-serif;
-  font-size: 13px; font-weight: 800;
-  background: var(--gray2);
-  color: var(--text-dim);
-  border: none; cursor: pointer;
-  transition: background 0.15s, color 0.15s;
-}
-.fan-tab.active { background: var(--yellow); color: var(--black); }
-
-.fan-panel { display: none; }
-.fan-panel.active { display: block; }
-
 /* FORM */
 .form-group { margin-bottom: 16px; }
 .form-label { font-size: 12px; font-weight: 800; color: var(--yellow); margin-bottom: 8px; display: block; letter-spacing: 0.05em; }
@@ -549,7 +535,7 @@ html {
   padding: 14px 16px;
   color: var(--white);
   font-family: 'Rounded Mplus 1c', sans-serif;
-  font-size: 14px; font-weight: 500;
+  font-size: 16px; font-weight: 500; /* 16px未満だとiPhoneで入力時に画面が拡大する */
   outline: none;
   transition: border-color 0.2s;
   -webkit-appearance: none;
@@ -561,55 +547,6 @@ html {
 .form-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23FFD600' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
 
 .char-count { font-size: 10px; color: var(--text-dim2); text-align: right; margin-top: 4px; font-weight: 500; }
-
-/* VOTE */
-.vote-card {
-  background: var(--gray1);
-  border-radius: var(--radius);
-  padding: 20px;
-  border: 1px solid rgba(255,214,0,0.1);
-  margin-bottom: 16px;
-}
-.vote-question { font-size: 16px; font-weight: 900; margin-bottom: 16px; line-height: 1.6; }
-.vote-options { display: flex; flex-direction: column; gap: 10px; }
-
-.vote-opt {
-  display: flex; align-items: center; gap: 12px;
-  background: var(--gray2); border-radius: var(--radius-sm);
-  padding: 14px 16px; cursor: pointer;
-  border: 2px solid transparent;
-  transition: border-color 0.15s;
-  position: relative; overflow: hidden;
-}
-.vote-opt.voted { border-color: var(--yellow); }
-.vote-opt.voted .vote-bar { opacity: 1; }
-
-.vote-bar {
-  position: absolute; left: 0; top: 0; bottom: 0;
-  background: rgba(255,214,0,0.1);
-  opacity: 0; transition: width 0.5s ease, opacity 0.3s;
-  border-radius: var(--radius-sm);
-}
-
-.vote-circle {
-  width: 20px; height: 20px;
-  border-radius: 50%;
-  border: 2px solid rgba(255,255,255,0.2);
-  flex-shrink: 0; position: relative; z-index: 1;
-  display: flex; align-items: center; justify-content: center;
-  transition: background 0.2s, border-color 0.2s;
-}
-.vote-opt.voted .vote-circle { background: var(--yellow); border-color: var(--yellow); }
-.vote-circle-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%; background: var(--black);
-  display: none;
-}
-.vote-opt.voted .vote-circle-dot { display: block; }
-
-.vote-text { font-size: 14px; font-weight: 700; flex: 1; position: relative; z-index: 1; }
-.vote-pct { font-size: 12px; font-weight: 800; color: var(--yellow); position: relative; z-index: 1; }
-.vote-total { font-size: 11px; color: var(--text-dim2); margin-top: 12px; font-weight: 500; text-align: right; }
 
 /* SUCCESS TOAST */
 .toast {
@@ -718,13 +655,13 @@ html {
 
 .profile-close {
   position: absolute;
-  top: 16px; right: 20px;
+  top: 12px; right: 14px;
   background: var(--gray2);
   border: none;
   color: var(--text-dim);
   font-size: 14px;
   font-weight: 800;
-  width: 32px; height: 32px;
+  width: 44px; height: 44px;
   border-radius: 50%;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
@@ -894,7 +831,7 @@ html {
 }
 
 .footer-sns-icon {
-  width: 38px; height: 38px;
+  width: 44px; height: 44px;
   border-radius: 50%;
   background: var(--gray2);
   display: flex; align-items: center; justify-content: center;
@@ -1266,12 +1203,31 @@ html {
 }
 .quote-text { font-size: 16px; font-weight: 800; line-height: 2; }
 .quote-author { font-size: 11px; color: var(--yellow); margin-top: 12px; font-weight: 700; letter-spacing: 0.1em; }
+
+
+.load-notice { text-align: center; padding: 24px; color: var(--text-dim); font-size: 13px; }
+a.ep-item, a.blog-card { color: inherit; text-decoration: none; }
+
+/* お便り */
+.form-fixed { background: var(--gray1); border: 1.5px solid rgba(255,214,0,0.2); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 15px; font-weight: 700; }
+.draft-clear { background: none; border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; color: var(--text-dim); font: 700 12px 'Rounded Mplus 1c', sans-serif; min-height: 44px; padding: 0 18px; margin-top: 8px; cursor: pointer; }
+.draft-clear[hidden] { display: none; }
+.form-note:empty { display: none; }
+.form-note { font-size: 12px; color: var(--text-dim); line-height: 1.8; margin-top: 14px; }
+
+a:focus-visible, button:focus-visible, .cast-card2:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+/* 入力の邪魔になるので、お便り画面では歩くメンバーを出さない */
+body:has(#page-fan.active) .walkers { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker, .wb, .live-dot, .horoscope-orb { animation: none; }
+}
 </style>
 </head>
 <body>
 
 <!-- TOAST -->
-<div class="toast" id="toast">✅ 送信しました！</div>
+<div class="toast" id="toast" role="status"></div>
 
 <!-- ===================== HOME PAGE ===================== -->
 <div class="page active" id="page-home">
@@ -1281,13 +1237,13 @@ html {
   </div>
 
   <section class="hero">
-    <div class="logo-wrap">
-      <img src="ogp.png" alt="ブリッジラジオ 00s" class="logo-img">
-    </div>
+    <h1 class="logo-wrap">
+      <img src="/logo.webp" alt="ブリッジラジオ 00s" class="logo-img" width="723" height="1568">
+    </h1>
 
     <div class="ticker-wrap">
       <div class="ticker">
-        <span class="ticker-item">🎙 毎週水曜配信</span>
+        <span class="ticker-item">🎙 平均週2回配信</span>
         <span class="ticker-item">🦊 たそ</span>
         <span class="ticker-item">🐻 いが</span>
         <span class="ticker-item">🐯 こうち</span>
@@ -1296,9 +1252,14 @@ html {
         <span class="ticker-item">🐰 はぎ</span>
         <span class="ticker-item">🦚 りゅう</span>
         <span class="ticker-item">🐺 れお</span>
+        <span class="ticker-item">🦥 むさし</span>
+        <span class="ticker-item">🐗 ごう</span>
+        <span class="ticker-item">🐆 りゅーや</span>
+        <span class="ticker-item">🦩 てっぺい</span>
+        <span class="ticker-item">🐔 ポグバ</span>
         <span class="ticker-item">★ ブリッジラジオ 00s</span>
         <span class="ticker-item">🎧 Spotify配信中</span>
-        <span class="ticker-item">🎙 毎週水曜配信</span>
+        <span class="ticker-item">🎙 平均週2回配信</span>
         <span class="ticker-item">🦊 たそ</span>
         <span class="ticker-item">🐻 いが</span>
         <span class="ticker-item">🐯 こうち</span>
@@ -1307,6 +1268,11 @@ html {
         <span class="ticker-item">🐰 はぎ</span>
         <span class="ticker-item">🦚 りゅう</span>
         <span class="ticker-item">🐺 れお</span>
+        <span class="ticker-item">🦥 むさし</span>
+        <span class="ticker-item">🐗 ごう</span>
+        <span class="ticker-item">🐆 りゅーや</span>
+        <span class="ticker-item">🦩 てっぺい</span>
+        <span class="ticker-item">🐔 ポグバ</span>
         <span class="ticker-item">★ ブリッジラジオ 00s</span>
         <span class="ticker-item">🎧 Spotify配信中</span>
       </div>
@@ -1328,12 +1294,17 @@ html {
         <div class="member-chip"><div class="member-icon">🐰</div><div class="member-name">はぎ</div></div>
         <div class="member-chip"><div class="member-icon">🦚</div><div class="member-name">りゅう</div></div>
         <div class="member-chip"><div class="member-icon">🐺</div><div class="member-name">れお</div></div>
+        <div class="member-chip"><div class="member-icon">🦥</div><div class="member-name">むさし</div></div>
+        <div class="member-chip"><div class="member-icon">🐗</div><div class="member-name">ごう</div></div>
+        <div class="member-chip"><div class="member-icon">🐆</div><div class="member-name">りゅーや</div></div>
+        <div class="member-chip"><div class="member-icon">🦩</div><div class="member-name">てっぺい</div></div>
+        <div class="member-chip"><div class="member-icon">🐔</div><div class="member-name">ポグバ</div></div>
       </div>
     </div>
 
     <div class="cta-wrap">
-      <a href="https://open.spotify.com/show/7CS0NT2megKVd6CCC1V2EF" target="_blank" class="btn-main">🎵　Spotifyで今すぐ聴く</a>
-      <a href="https://podcasts.apple.com/jp/podcast/%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA-00s/id1864707587" target="_blank" class="btn-sub">🎙　Apple Podcastで聴く</a>
+      <a href="https://open.spotify.com/show/7CS0NT2megKVd6CCC1V2EF" target="_blank" rel="noopener" class="btn-main">🎵　Spotifyで今すぐ聴く</a>
+      <a href="https://podcasts.apple.com/jp/podcast/%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA-00s/id1864707587" target="_blank" rel="noopener" class="btn-sub">🎙　Apple Podcastで聴く</a>
     </div>
   </section>
 
@@ -1342,7 +1313,7 @@ html {
     <div class="sec-label">NEWS</div>
     <h2 class="sec-title" style="font-size:18px; margin-bottom:8px;">お知らせ</h2>
     <div class="news-list" id="news-list">
-      <div style="text-align:center;padding:24px;color:var(--text-dim);font-size:13px;">読み込み中…</div>
+      <div class="load-notice">読み込み中…</div>
     </div>
   </section>
 
@@ -1423,7 +1394,7 @@ html {
     </div>
 
     <div class="goal-actions">
-      <a href="https://podcasts.apple.com/jp/podcast/%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA-00s/id1864707587" target="_blank" class="goal-action-btn">
+      <a href="https://podcasts.apple.com/jp/podcast/%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA-00s/id1864707587" target="_blank" rel="noopener" class="goal-action-btn">
         <div class="goal-action-icon">🎙️</div>
         <div class="goal-action-info">
           <div class="goal-action-title">Apple Podcastで聴く・保存する</div>
@@ -1431,7 +1402,7 @@ html {
         </div>
         <div class="goal-action-arrow">→</div>
       </a>
-      <a href="https://podcasts.apple.com/jp/podcast/%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA-00s/id1864707587#see-all/reviews" target="_blank" class="goal-action-btn">
+      <a href="https://podcasts.apple.com/jp/podcast/%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA-00s/id1864707587#see-all/reviews" target="_blank" rel="noopener" class="goal-action-btn">
         <div class="goal-action-icon">⭐️</div>
         <div class="goal-action-info">
           <div class="goal-action-title">レビューを書く</div>
@@ -1454,7 +1425,7 @@ html {
       <span class="tag"># 等身大</span>
     </div>
     <div class="stats">
-      <div class="stat-item"><span class="stat-num">WED</span><div class="stat-label">毎週配信</div></div>
+      <div class="stat-item"><span class="stat-num">週2</span><div class="stat-label">平均配信回数</div></div>
       <div class="stat-item"><span class="stat-num">25</span><div class="stat-label">ホストの年齢</div></div>
       <div class="stat-item"><span class="stat-num">00s</span><div class="stat-label">世代</div></div>
     </div>
@@ -1473,10 +1444,11 @@ html {
   <section class="section reveal">
     <div class="sec-label">EPISODES</div>
     <div class="ep-list" id="ep-list">
-      <div style="text-align:center;padding:24px;color:var(--text-dim);font-size:13px;">読み込み中…</div>
+<!-- EPISODES:START --><div class="load-notice">読み込み中…</div><!-- EPISODES:END -->
     </div>
-    <div style="margin-top:20px;">
-      <a href="https://podcasts.apple.com/jp/podcast/%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA-00s/id1864707587" target="_blank" class="btn-sub" style="display:flex;">🎙 すべてのエピソードをApple Podcastで聴く</a>
+    <a href="/episodes/" class="btn-main" style="margin-top:20px;">🔍　過去回を探す</a>
+    <div style="margin-top:12px;">
+      <a href="https://podcasts.apple.com/jp/podcast/%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA-00s/id1864707587" target="_blank" rel="noopener" class="btn-sub" style="display:flex;">🎙 すべてのエピソードをApple Podcastで聴く</a>
     </div>
   </section>
 
@@ -1485,7 +1457,7 @@ html {
     <div class="sec-label">FOLLOW US</div>
     <h2 class="sec-title" style="font-size:18px; margin-bottom:20px;">どこで聴く？どこでフォローする？</h2>
     <div class="sns-grid">
-      <a href="https://open.spotify.com/show/7CS0NT2megKVd6CCC1V2EF" target="_blank" class="sns-card sns-spotify">
+      <a href="https://open.spotify.com/show/7CS0NT2megKVd6CCC1V2EF" target="_blank" rel="noopener" class="sns-card sns-spotify">
         <div class="sns-icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
         </div>
@@ -1496,7 +1468,7 @@ html {
         <div class="sns-arrow">→</div>
       </a>
 
-      <a href="https://podcasts.apple.com/jp/podcast/%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA-00s/id1864707587" target="_blank" class="sns-card sns-apple">
+      <a href="https://podcasts.apple.com/jp/podcast/%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA-00s/id1864707587" target="_blank" rel="noopener" class="sns-card sns-apple">
         <div class="sns-icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.003 0C5.374 0 0 5.373 0 12.003 0 18.63 5.374 24 12.003 24 18.63 24 24 18.63 24 12.003 24 5.373 18.63 0 12.003 0zM11.601 6.245a5.897 5.897 0 0 1 5.893 5.893 5.897 5.897 0 0 1-5.893 5.893 5.897 5.897 0 0 1-5.893-5.893 5.897 5.897 0 0 1 5.893-5.893zm0 1.56a4.334 4.334 0 0 0-4.334 4.333 4.334 4.334 0 0 0 4.334 4.334 4.334 4.334 0 0 0 4.334-4.334 4.334 4.334 0 0 0-4.334-4.334zm0 2.135a2.198 2.198 0 0 1 2.199 2.198 2.198 2.198 0 0 1-2.199 2.199 2.198 2.198 0 0 1-2.199-2.199 2.198 2.198 0 0 1 2.199-2.198zm0 .78a1.418 1.418 0 1 0 0 2.836 1.418 1.418 0 0 0 0-2.837zm.398 3.542l.78 3.117a.39.39 0 0 1-.78 0l-.78-3.117a.39.39 0 0 1 .78 0z"/></svg>
         </div>
@@ -1507,7 +1479,7 @@ html {
         <div class="sns-arrow">→</div>
       </a>
 
-      <a href="https://www.youtube.com/@%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA" target="_blank" class="sns-card sns-youtube">
+      <a href="https://www.youtube.com/@%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA" target="_blank" rel="noopener" class="sns-card sns-youtube">
         <div class="sns-icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
         </div>
@@ -1518,7 +1490,7 @@ html {
         <div class="sns-arrow">→</div>
       </a>
 
-      <a href="https://www.instagram.com/bridge_radio?igsh=ZWNycGFydzB5eDNt&utm_source=qr" target="_blank" class="sns-card sns-instagram">
+      <a href="https://www.instagram.com/bridge_radio?igsh=ZWNycGFydzB5eDNt&utm_source=qr" target="_blank" rel="noopener" class="sns-card sns-instagram">
         <div class="sns-icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
         </div>
@@ -1529,7 +1501,7 @@ html {
         <div class="sns-arrow">→</div>
       </a>
 
-      <a href="https://x.com/bridge_radio00s?s=21&t=g24_e1tVnlK9rVQ9-AFzZw" target="_blank" class="sns-card sns-twitter">
+      <a href="https://x.com/bridge_radio00s?s=21&t=g24_e1tVnlK9rVQ9-AFzZw" target="_blank" rel="noopener" class="sns-card sns-twitter">
         <div class="sns-icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         </div>
@@ -1540,7 +1512,7 @@ html {
         <div class="sns-arrow">→</div>
       </a>
 
-      <a href="https://www.tiktok.com/@bridgeradio2000?_r=1&_t=ZS-94Q2JSscy2v" target="_blank" class="sns-card sns-tiktok">
+      <a href="https://www.tiktok.com/@bridgeradio2000?_r=1&_t=ZS-94Q2JSscy2v" target="_blank" rel="noopener" class="sns-card sns-tiktok">
         <div class="sns-icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
         </div>
@@ -1557,20 +1529,20 @@ html {
     <div class="footer-logo">ブリッジラジオ 00s</div>
     <p class="footer-tagline">生活の解像度を少しだけ上げる、みんなの等身大ラジオ。</p>
     <div class="footer-sns">
-      <a href="https://open.spotify.com/show/7CS0NT2megKVd6CCC1V2EF" target="_blank" class="footer-sns-icon" title="Spotify">
+      <a href="https://open.spotify.com/show/7CS0NT2megKVd6CCC1V2EF" target="_blank" rel="noopener" class="footer-sns-icon" title="Spotify">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
       </a>
-      <a href="https://podcasts.apple.com/jp/podcast/%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA-00s/id1864707587" target="_blank" class="footer-sns-icon" title="Apple Podcast">🎙</a>
-      <a href="https://www.youtube.com/@%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA" target="_blank" class="footer-sns-icon" title="YouTube">
+      <a href="https://podcasts.apple.com/jp/podcast/%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA-00s/id1864707587" target="_blank" rel="noopener" class="footer-sns-icon" title="Apple Podcast">🎙</a>
+      <a href="https://www.youtube.com/@%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA" target="_blank" rel="noopener" class="footer-sns-icon" title="YouTube">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
       </a>
-      <a href="https://www.instagram.com/bridge_radio?igsh=ZWNycGFydzB5eDNt&utm_source=qr" target="_blank" class="footer-sns-icon" title="Instagram">
+      <a href="https://www.instagram.com/bridge_radio?igsh=ZWNycGFydzB5eDNt&utm_source=qr" target="_blank" rel="noopener" class="footer-sns-icon" title="Instagram">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
       </a>
-      <a href="https://x.com/bridge_radio00s?s=21&t=g24_e1tVnlK9rVQ9-AFzZw" target="_blank" class="footer-sns-icon" title="X">
+      <a href="https://x.com/bridge_radio00s?s=21&t=g24_e1tVnlK9rVQ9-AFzZw" target="_blank" rel="noopener" class="footer-sns-icon" title="X">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       </a>
-      <a href="https://www.tiktok.com/@bridgeradio2000" target="_blank" class="footer-sns-icon" title="TikTok">
+      <a href="https://www.tiktok.com/@bridgeradio2000" target="_blank" rel="noopener" class="footer-sns-icon" title="TikTok">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
       </a>
     </div>
@@ -1649,6 +1621,41 @@ html {
         <div class="cast-card2-preview">いかつい見た目に反して、なぜかモテる謎の存在。</div>
         <div class="cast-card2-btn">くわしく見る ›</div>
       </div>
+      <div class="cast-card2" onclick="openProfile('musashi')">
+        <div class="cast-card2-icon">🦥</div>
+        <div class="cast-card2-name">むさし</div>
+        <div class="cast-card2-tag">メンバー</div>
+        <div class="cast-card2-preview">BRIDGE RADIOの“農家”担当。</div>
+        <div class="cast-card2-btn">くわしく見る ›</div>
+      </div>
+      <div class="cast-card2" onclick="openProfile('go')">
+        <div class="cast-card2-icon">🐗</div>
+        <div class="cast-card2-name">ごう</div>
+        <div class="cast-card2-tag">ゲスト</div>
+        <div class="cast-card2-preview">アイス10個を30分で完食した食欲の持ち主。</div>
+        <div class="cast-card2-btn">くわしく見る ›</div>
+      </div>
+      <div class="cast-card2" onclick="openProfile('ryuya')">
+        <div class="cast-card2-icon">🐆</div>
+        <div class="cast-card2-name">りゅーや</div>
+        <div class="cast-card2-tag">ゲスト</div>
+        <div class="cast-card2-preview">地元で育った、たその同級生。</div>
+        <div class="cast-card2-btn">くわしく見る ›</div>
+      </div>
+      <div class="cast-card2" onclick="openProfile('teppei')">
+        <div class="cast-card2-icon">🦩</div>
+        <div class="cast-card2-name">てっぺい</div>
+        <div class="cast-card2-tag">ゲスト</div>
+        <div class="cast-card2-preview">就活と転職を本音で語る、地元の友人。</div>
+        <div class="cast-card2-btn">くわしく見る ›</div>
+      </div>
+      <div class="cast-card2" onclick="openProfile('pogba')">
+        <div class="cast-card2-icon">🐔</div>
+        <div class="cast-card2-name">ポグバ</div>
+        <div class="cast-card2-tag">ゲスト</div>
+        <div class="cast-card2-preview">たその高校時代のクラスメイト。</div>
+        <div class="cast-card2-btn">くわしく見る ›</div>
+      </div>
 
     </div>
 
@@ -1657,8 +1664,8 @@ html {
 
 <!-- PROFILE MODAL -->
 <div class="profile-overlay" id="profileOverlay" onclick="closeProfile()"></div>
-<div class="profile-modal" id="profileModal">
-  <button class="profile-close" onclick="closeProfile()">✕</button>
+<div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileName" inert>
+  <button class="profile-close" onclick="closeProfile()" aria-label="閉じる">✕</button>
   <div class="profile-header">
     <div class="profile-icon" id="profileIcon"></div>
     <div class="profile-header-info">
@@ -1669,7 +1676,7 @@ html {
   <div class="profile-keywords" id="profileKeywords"></div>
   <div class="profile-bio" id="profileBio"></div>
   <div class="profile-quote" id="profileQuote"></div>
-  <button class="profile-letter-btn" id="profileLetterBtn">📮 このメンバーにお便りを送る</button>
+  <button class="profile-letter-btn" id="profileLetterBtn">📮 番組にお便りを送る</button>
 </div>
 
 <!-- ===================== BLOG PAGE ===================== -->
@@ -1680,10 +1687,10 @@ html {
   <section class="section">
     <div class="sec-label">BLOG</div>
     <div class="blog-list" id="blog-list">
-      <div style="text-align:center;padding:24px;color:var(--text-dim);font-size:13px;">読み込み中…</div>
+      <div class="load-notice">読み込み中…</div>
     </div>
     <div style="margin-top:20px;">
-      <a href="https://note.com/bridge_radio2000" target="_blank" class="btn-sub" style="display:flex;">📝 noteをもっと見る</a>
+      <a href="https://note.com/bridge_radio2000" target="_blank" rel="noopener" class="btn-sub" style="display:flex;">📝 noteをもっと見る</a>
     </div>
   </section>
 </div>
@@ -1694,38 +1701,29 @@ html {
     <span class="topbar-label">ファン参加</span>
   </div>
   <section class="section">
-    <div class="fan-tabs">
-      <button class="fan-tab active" onclick="switchFanTab('letter')">📮 お便り</button>
-      <button class="fan-tab" onclick="switchFanTab('vote')">🗳️ 投票</button>
-    </div>
-
     <!-- LETTER -->
-    <div class="fan-panel active" id="fan-letter">
+    <div id="fan-letter">
       <div class="sec-label">LETTER</div>
-      <h2 class="sec-title" style="margin-bottom:6px;">メンバーへお便りを送ろう</h2>
+      <h2 class="sec-title" style="margin-bottom:6px;">番組へお便りを送ろう</h2>
       <p class="sec-body" style="margin-bottom:24px;">番組で読まれるかも！気軽に送ってね🎙️</p>
 
       <div class="form-group">
-        <label class="form-label">ニックネーム（任意）</label>
+        <label class="form-label" for="letter-name">ニックネーム（任意）</label>
         <input type="text" class="form-input" placeholder="例：ラジオ大好きさん" id="letter-name" maxlength="20">
       </div>
       <div class="form-group">
-        <label class="form-label">宛先</label>
-        <select class="form-select" id="letter-to">
-          <option value="たそ">たそへ</option>
-          <option value="いが">いがへ</option>
-          <option value="こうち">こうちへ</option>
-          <option value="しゅう">しゅうへ</option>
-          <option value="全員">みんなへ</option>
-        </select>
+        <div class="form-label">宛先</div>
+        <!-- 値は Google フォームの選択肢「みんなへ」と完全一致させる -->
+        <input type="hidden" id="letter-to" value="みんなへ">
+        <div class="form-fixed">📻 番組のみんなへ</div>
       </div>
       <div class="form-group">
-        <label class="form-label">お便り内容 ✏️</label>
+        <label class="form-label" for="letter-body">お便り内容 ✏️</label>
         <textarea class="form-textarea" placeholder="ここにメッセージを書いてね！" id="letter-body" maxlength="500" oninput="updateCount(this,'letter-count')"></textarea>
         <div class="char-count"><span id="letter-count">0</span> / 500</div>
       </div>
       <div class="form-group">
-        <label class="form-label">番組内で公開してもいいですか？</label>
+        <label class="form-label" for="letter-public">番組内で公開してもいいですか？</label>
         <select class="form-select" id="letter-public">
           <option value="はい">はい、読んでください！</option>
           <option value="いいえ">いいえ、非公開で</option>
@@ -1733,68 +1731,13 @@ html {
       </div>
 
       <button class="btn-main" onclick="submitLetter()" style="margin-top:8px;">
-        📮　お便りを送る
+        📮　番組にお便りを送る
       </button>
+      <p class="form-note" id="letter-draft" role="status"></p>
+      <button type="button" class="draft-clear" id="letter-clear" hidden>下書きを消す</button>
+      <p class="form-note">Googleフォームの確認画面が開きます。最後に「送信」を押すと届きます。</p>
     </div>
 
-    <!-- VOTE -->
-    <div class="fan-panel" id="fan-vote">
-      <div class="sec-label">VOTE</div>
-      <h2 class="sec-title" style="margin-bottom:6px;">みんなに聞いてみた</h2>
-      <p class="sec-body" style="margin-bottom:24px;">気軽に投票してね！結果は番組内で発表✨</p>
-
-      <!-- VOTE 1 -->
-      <div class="vote-card">
-        <div class="vote-question">次回のテーマ、どれが聴きたい？</div>
-        <div class="vote-options" id="vote1">
-          <div class="vote-opt" onclick="castVote('vote1',0,this)">
-            <div class="vote-bar" style="width:42%"></div>
-            <div class="vote-circle"><div class="vote-circle-dot"></div></div>
-            <span class="vote-text">「友達関係のモヤモヤ」</span>
-            <span class="vote-pct">42%</span>
-          </div>
-          <div class="vote-opt" onclick="castVote('vote1',1,this)">
-            <div class="vote-bar" style="width:28%"></div>
-            <div class="vote-circle"><div class="vote-circle-dot"></div></div>
-            <span class="vote-text">「働くことへの本音」</span>
-            <span class="vote-pct">28%</span>
-          </div>
-          <div class="vote-opt" onclick="castVote('vote1',2,this)">
-            <div class="vote-bar" style="width:30%"></div>
-            <div class="vote-circle"><div class="vote-circle-dot"></div></div>
-            <span class="vote-text">「好きなものを好きと言う勇気」</span>
-            <span class="vote-pct">30%</span>
-          </div>
-        </div>
-        <div class="vote-total">総投票数：128票</div>
-      </div>
-
-      <!-- VOTE 2 -->
-      <div class="vote-card">
-        <div class="vote-question">ラジオを聴くのはどんなとき？</div>
-        <div class="vote-options" id="vote2">
-          <div class="vote-opt" onclick="castVote('vote2',0,this)">
-            <div class="vote-bar" style="width:55%"></div>
-            <div class="vote-circle"><div class="vote-circle-dot"></div></div>
-            <span class="vote-text">🚶 通学・通勤中</span>
-            <span class="vote-pct">55%</span>
-          </div>
-          <div class="vote-opt" onclick="castVote('vote2',1,this)">
-            <div class="vote-bar" style="width:25%"></div>
-            <div class="vote-circle"><div class="vote-circle-dot"></div></div>
-            <span class="vote-text">🛁 お風呂・就寝前</span>
-            <span class="vote-pct">25%</span>
-          </div>
-          <div class="vote-opt" onclick="castVote('vote2',2,this)">
-            <div class="vote-bar" style="width:20%"></div>
-            <div class="vote-circle"><div class="vote-circle-dot"></div></div>
-            <span class="vote-text">🍳 家事・作業中</span>
-            <span class="vote-pct">20%</span>
-          </div>
-        </div>
-        <div class="vote-total">総投票数：203票</div>
-      </div>
-    </div>
   </section>
 </div>
 
@@ -1823,8 +1766,7 @@ const profiles = {
     badge: 'メンバー',
     keywords: ['偏見番長', '言い切り型', '独断と偏見', '熱量'],
     bio: '偏見が多い。とにかく多い。でもそれが面白い。\n「これってこういうことじゃん？」と秒で断言するスタイルで、その偏見がなぜかだいたい共感を呼んでしまう不思議な存在。\n笑えるシーンを確実に量産してくる、ラジオ界の安打製造機。打率3割8分7厘の偏見ヒットを毎回叩き出してくる。偏見は愛だと本人は思っている。',
-    quote: '偏見って、ちゃんと向き合った証拠だと思ってる。',
-    letterTarget: 'taso'
+    quote: '偏見って、ちゃんと向き合った証拠だと思ってる。'
   },
   iga: {
     icon: '🐻',
@@ -1832,8 +1774,7 @@ const profiles = {
     badge: 'メンバー',
     keywords: ['どっしり', '感受性豊か', '聞き上手', '受け止め力'],
     bio: 'どっしり構えてるようで、実は誰よりも感受性が豊か。\nみんなが話したことをちゃんと受け止めてくれる、ブリッジラジオの大黒柱的存在。普段は寡黙に見えるのに、いざ語り出すと止まらなくなるギャップがある。\n「聞く」ことが得意で、相手の言葉の奥にあるものをすくいあげるのがうまい。',
-    quote: 'みんなが言いたかったことを、一緒に探したい。',
-    letterTarget: 'iga'
+    quote: 'みんなが言いたかったことを、一緒に探したい。'
   },
   kochi: {
     icon: '🐯',
@@ -1841,8 +1782,7 @@ const profiles = {
     badge: 'メンバー',
     keywords: ['話術', '場の空気', 'カジュアル', '盛り上げ役'],
     bio: '場の空気を一瞬で変える話術の持ち主。\n重い話でも気づいたら笑いに変わってる、みたいな場面を自然に作ってしまう。でも、しっかり深く踏み込む場所も知っている。\nカジュアルに深いことを言えるのがこうちの真骨頂。このラジオで一番「ノリ」を担当してるかも。',
-    quote: '笑いながらでも、ちゃんと本音の話ができると思ってる。',
-    letterTarget: 'kochi'
+    quote: '笑いながらでも、ちゃんと本音の話ができると思ってる。'
   },
   shu: {
     icon: '🐨',
@@ -1850,8 +1790,7 @@ const profiles = {
     badge: 'メンバー',
     keywords: ['俯瞰視点', '静かな熱さ', '語り手', '独自の目線'],
     bio: '静かな熱さを持つ語り手。\n高いところから全体を見渡すような視点で話してくれる。普段は穏やかだけど、テーマにハマったときの語りは圧倒的。\nみんなが当たり前だと思ってたことを「実はそれって……」とひっくり返すのが得意で、このラジオのなかで一番「ハッとさせられる」発言をしてくれる。',
-    quote: '当たり前の中に、まだ名前のついてないものがたくさんある。',
-    letterTarget: 'shu'
+    quote: '当たり前の中に、まだ名前のついてないものがたくさんある。'
   },
   shari: {
     icon: '🐘',
@@ -1859,8 +1798,7 @@ const profiles = {
     badge: 'メンバー',
     keywords: ['体がでかい', '心は優しい', '野球バカ', 'ギャップ'],
     bio: '見た目の圧は強いが、中身はびっくりするくらい優しい。\nとにかく野球が好きで、話の途中でも野球の話に持っていく才能がある。でも誰も嫌な気持ちにならないのは、その人柄のせい。\nデカくて優しくて野球が好き。それだけで十分キャラが立っているのに、さらに面白いのがずるい。',
-    quote: '野球は人生の縮図だと思ってる。たぶん。',
-    letterTarget: 'shari'
+    quote: '野球は人生の縮図だと思ってる。たぶん。'
   },
   hagi: {
     icon: '🐰',
@@ -1868,8 +1806,7 @@ const profiles = {
     badge: 'メンバー',
     keywords: ['天然', '器がでかい', '唯一の女性', 'たその奥さん'],
     bio: '天然なのに、なぜか器がめちゃくちゃ大きい。\nメンバー唯一の女性で、たその奥さんでもある。場の空気を和ませる存在感があって、気づいたら全員に愛されている。\n天然発言が飛び出すたびにみんながほっこりする、ブリッジラジオの太陽みたいな人。',
-    quote: 'なんとかなるって、わりと本当だと思う。',
-    letterTarget: 'hagi'
+    quote: 'なんとかなるって、わりと本当だと思う。'
   },
   ryu: {
     icon: '🦚',
@@ -1877,8 +1814,7 @@ const profiles = {
     badge: 'メンバー',
     keywords: ['おしゃれ', '審美眼', 'ファッション', 'こだわり派'],
     bio: 'おしゃれへの情熱が、ちょっと常人の域を超えている。\nブランドとか素材とか、こだわりのポイントが細かすぎてついていけないことも多いけど、その熱量がなんか面白い。\nラジオでもしれっとファッション論を挟んでくる。気づいたら全員が聞き入っているのがりゅうの才能。',
-    quote: 'おしゃれって、自分への敬意だと思ってる。',
-    letterTarget: 'ryu'
+    quote: 'おしゃれって、自分への敬意だと思ってる。'
   },
   reo: {
     icon: '🐺',
@@ -1886,37 +1822,73 @@ const profiles = {
     badge: 'メンバー',
     keywords: ['いかつめ', 'モテる', 'ギャップ', '謎の魅力'],
     bio: '見た目はちょっといかつい。でもなぜかモテる。\nそのギャップが全てを説明している気もするけど、本人はあまり自覚がなさそうで、それがまたいい。\n強そうに見えてしっかり感情があって、ちゃんと傷ついたりする。そのリアルさがれおの一番の魅力かもしれない。',
-    quote: 'モテる理由は、自分が一番わからない。',
-    letterTarget: 'reo'
+    quote: 'モテる理由は、自分が一番わからない。'
+  },
+  musashi: {
+    icon: '🦥',
+    name: 'むさし',
+    badge: 'メンバー',
+    keywords: ['農家', '作業着', '素朴', '自然体', 'マイペース', '食べるの好き'],
+    bio: 'BRIDGE RADIOの“農家”担当。\n畑で野菜を育てながら、ラジオでは飾らない自然体の話をする。\n実直でマイペース、たまに天然で、どこか憎めないムードメーカー。',
+    quote: 'まぁ、なんとかなるさ。'
+  },
+  // ゲストの紹介は、公開済みの番組説明にある内容だけ
+  go: {
+    icon: '🐗',
+    name: 'ごう',
+    badge: 'ゲスト',
+    keywords: ['高校の同級生', '元野球部', '並外れた食欲'],
+    bio: '高校の同級生で元野球部。\n食後にコンビニのアイス10個を30分で完食した、並外れた食欲の持ち主。'
+  },
+  ryuya: {
+    icon: '🐆',
+    name: 'りゅーや',
+    badge: 'ゲスト',
+    keywords: ['同級生', '地元', '縦社会'],
+    bio: '地元で育った、たその同級生。\n中学時代の縦社会で揉まれた経験が、今の社会人生活にどう活きているかを語ってくれた。'
+  },
+  teppei: {
+    icon: '🦩',
+    name: 'てっぺい',
+    badge: 'ゲスト',
+    keywords: ['地元の友人', '就職活動', '転職'],
+    bio: 'たその地元の友人。\n就職活動から転職まで、リアルな失敗談と学びを本音で語ってくれた。'
+  },
+  pogba: {
+    icon: '🐔',
+    name: 'ポグバ',
+    badge: 'ゲスト',
+    keywords: ['高校の同級生', '日常の疑問', '人間心理'],
+    bio: 'たその高校時代のクラスメイト。\n電車の席取りなど、日常の疑問と人間心理を語り合った。'
   }
 };
 
+let profileOpener = null;
 function openProfile(id) {
   const p = profiles[id];
   document.getElementById('profileIcon').textContent = p.icon;
   document.getElementById('profileName').textContent = p.name;
   document.getElementById('profileBadge').textContent = p.badge;
   document.getElementById('profileBio').innerHTML = p.bio.replace(/\n/g, '<br>');
-  document.getElementById('profileQuote').textContent = '「' + p.quote + '」';
+  const quote = document.getElementById('profileQuote');
+  quote.hidden = !p.quote;
+  quote.textContent = p.quote ? '「' + p.quote + '」' : '';
 
   const kwEl = document.getElementById('profileKeywords');
   kwEl.innerHTML = p.keywords.map(k => `<span class="profile-kw"># ${k}</span>`).join('');
 
   document.getElementById('profileLetterBtn').onclick = () => {
     closeProfile();
-    setTimeout(() => {
-      switchPageById('fan');
-      setTimeout(() => {
-        switchFanTab('letter');
-        const sel = document.getElementById('letter-to');
-        if (sel) sel.value = p.letterTarget;
-      }, 100);
-    }, 350);
+    setTimeout(() => switchPageById('fan'), 350);
   };
 
+  profileOpener = document.activeElement;
+  const modal = document.getElementById('profileModal');
+  modal.inert = false;
   document.getElementById('profileOverlay').classList.add('open');
   document.getElementById('profileModal').classList.add('open');
-  document.getElementById('profileModal').scrollTop = 0;
+  modal.scrollTop = 0;
+  modal.querySelector('.profile-close').focus({ preventScroll: true });
   document.body.style.overflow = 'hidden';
 }
 
@@ -1924,7 +1896,20 @@ function closeProfile() {
   document.getElementById('profileOverlay').classList.remove('open');
   document.getElementById('profileModal').classList.remove('open');
   document.body.style.overflow = '';
+  document.getElementById('profileModal').inert = true;
+  if (profileOpener) profileOpener.focus({ preventScroll: true });
+  profileOpener = null;
 }
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.getElementById('profileModal').classList.contains('open')) closeProfile();
+});
+document.querySelectorAll('.cast-card2').forEach(card => {
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+  });
+});
 
 function switchPageById(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -1943,13 +1928,13 @@ function switchPage(id, btn) {
   window.scrollTo(0, 0);
 }
 
-// FAN TAB SWITCH
-function switchFanTab(id) {
-  document.querySelectorAll('.fan-tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.fan-panel').forEach(p => p.classList.remove('active'));
-  document.getElementById('fan-' + id).classList.add('active');
-  event.target.classList.add('active');
+// /#cast のようなリンクで各画面を開く
+function openFromHash() {
+  const id = location.hash.slice(1);
+  if (['home', 'cast', 'blog', 'fan'].includes(id)) switchPageById(id);
 }
+addEventListener('hashchange', openFromHash);
+openFromHash();
 
 // CHAR COUNT
 function updateCount(el, countId) {
@@ -1968,16 +1953,43 @@ function submitLetter() {
   window.open(url, '_blank');
 }
 
-// VOTE
-const voted = {};
-function castVote(groupId, idx, el) {
-  if (voted[groupId]) return;
-  voted[groupId] = true;
-  const opts = document.querySelectorAll('#' + groupId + ' .vote-opt');
-  opts.forEach(o => o.classList.remove('voted'));
-  el.classList.add('voted');
-  showToast('🗳️ 投票しました！');
-}
+// お便りの下書き：このタブの中だけに保存し、24時間で消す。どこにも送らない
+(function() {
+  const KEY = 'bridge-letter-draft', LIMIT = 24 * 60 * 60 * 1000;
+  const fields = ['letter-name', 'letter-body', 'letter-public'].map(id => document.getElementById(id));
+  const [name, body] = fields;
+  const status = document.getElementById('letter-draft'), clear = document.getElementById('letter-clear');
+  const show = message => {
+    status.textContent = message;
+    clear.hidden = !(name.value || body.value);
+    updateCount(body, 'letter-count');
+  };
+  const remove = () => { try { sessionStorage.removeItem(KEY); } catch (e) {} };
+  function save() {
+    if (!name.value && !body.value) { remove(); return show(''); }
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), values: fields.map(f => f.value) }));
+      show('下書きをこのタブに保存しました（24時間まで）');
+    } catch (e) { show('このブラウザーでは下書きを保存できません'); }
+  }
+  fields.forEach(f => f.addEventListener('input', save));
+  clear.addEventListener('click', () => {
+    name.value = body.value = '';
+    fields[2].selectedIndex = 0;
+    remove();
+    show('下書きを消しました');
+    body.focus();
+  });
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(KEY));
+    if (draft && Date.now() - draft.at < LIMIT) {
+      name.value = String(draft.values[0]).slice(0, 20);
+      body.value = String(draft.values[1]).slice(0, 500);
+      fields[2].value = draft.values[2] === 'いいえ' ? 'いいえ' : 'はい';
+      show('前回の下書きを戻しました');
+    } else remove();
+  } catch (e) { remove(); }
+})();
 
 // TOAST
 function showToast(msg) {
@@ -2651,61 +2663,104 @@ function showToast(msg) {
 })();
 
 // GOAL TRACKER
+// 外部データ共通：時間切れ・形式の検査・文字の無害化
+const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const httpsUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; } };
+const plainText = html => new DOMParser().parseFromString(String(html ?? ''), 'text/html').body.textContent.trim();
+const notice = msg => `<div class="load-notice">${msg}</div>`;
+async function fetchText(url) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.text();
+  } finally { clearTimeout(timer); }
+}
+// 順に試し、検査を通った最初の結果を返す
+async function firstValid(urls, parse) {
+  for (const url of urls) {
+    try { return parse(await fetchText(url)); } catch (e) {}
+  }
+  throw new Error('no data');
+}
+const viaProxy = url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+function parseCsv(text) {
+  if (/^\s*</.test(text)) throw new Error('not csv');
+  const rows = [[]];
+  let field = '', quoted = false;
+  const src = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (quoted) {
+      if (c !== '"') field += c;
+      else if (src[i + 1] === '"') { field += '"'; i++; }
+      else quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === ',' || c === '\n') {
+      rows[rows.length - 1].push(field.trim()); field = '';
+      if (c === '\n') rows.push([]);
+    } else field += c;
+  }
+  rows[rows.length - 1].push(field.trim());
+  return rows.filter(r => r.some(Boolean));
+}
+function parseGoal(text) {
+  const row = parseCsv(text)[1];
+  if (!row) throw new Error('no goal');
+  const count = v => {
+    const n = String(v ?? '').normalize('NFKC').replace(/,/g, '');
+    if (!/^\d{1,12}$/.test(n)) throw new Error('bad count');
+    return Number(n);
+  };
+  const current = count(row[0]), target = count(row[1]);
+  if (!target) throw new Error('bad target');
+  const updated = row[2] || '';
+  const d = updated.match(/^(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})/);
+  const age = d ? (Date.now() - new Date(+d[1], d[2] - 1, +d[3])) / 86400000 : NaN;
+  return { current, target, updated, old: age > 14 };
+}
+
 async function loadGoal() {
   const GOAL_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRsglf4PxOpvzroovCmZGgGQLpUMGd3PEnqqempngNT5zBqPajYbXwoRYVf7r-ekb-dLJ3-oHtgyW35/pub?output=csv';
-
+  const $ = id => document.getElementById(id);
+  let goal;
   try {
-    let text = null;
-    try {
-      const res = await fetch(GOAL_CSV);
-      if (res.ok) text = await res.text();
-    } catch(e) {}
-    if (!text) {
-      const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(GOAL_CSV)}`);
-      text = await res.text();
-    }
-    if (!text) throw new Error('no data');
+    goal = await firstValid([GOAL_CSV, viaProxy(GOAL_CSV)], parseGoal);
+  } catch (e) {
+    // 数字が確かめられないときは「0」などの仮の値を出さない
+    $('goal-updated').textContent = '読み込めませんでした';
+    $('goal-count').textContent = '－';
+    $('goal-target').textContent = '時間をおいて、もう一度開いてみてください。';
+    $('goal-pct').textContent = '';
+    $('goal-remain').textContent = '';
+    return;
+  }
+  const { current, target, updated, old } = goal;
+  const done = current >= target;
+  const pct = Math.min(Math.floor(current / target * 100), 100);
+  const remain = Math.max(target - current, 0).toLocaleString();
 
-    const rows = text.trim().split('\n');
-    const data = rows[1].split(',').map(v => v.trim().replace(/"/g, ''));
-    const current = parseInt(data[0]) || 0;
-    const target  = parseInt(data[1]) || 10000;
-    const updated = data[2] || '';
-    const pct = Math.min(Math.round((current / target) * 100), 100);
-    const remain = Math.max(target - current, 0);
+  $('goal-updated').textContent = !updated ? '更新日は不明です' : old ? `${updated} 時点の記録です` : `最終更新：${updated}`;
+  $('goal-target').textContent = done ? `目標の ${target.toLocaleString()} 回を達成しました！` : `目標 ${target.toLocaleString()} 回まであと ${remain} 回！`;
+  $('goal-pct').textContent = `${pct}%`;
+  $('goal-remain').textContent = done ? '' : `あと ${remain} 回`;
+  setTimeout(() => { $('goal-bar').style.width = pct + '%'; }, 300);
 
-    // カウントアップアニメーション
-    const countEl = document.getElementById('goal-count');
-    const duration = 1800;
+  // カウントアップアニメーション
+  const show = n => { $('goal-count').innerHTML = `${n.toLocaleString()}<span>/ ${target.toLocaleString()}</span>`; };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) show(current);
+  else {
     const start = performance.now();
-    function tick(now) {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const val = Math.round(eased * current);
-      countEl.innerHTML = `${val.toLocaleString()}<span>/ ${target.toLocaleString()}</span>`;
-      if (progress < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-
-    document.getElementById('goal-updated').textContent = updated ? `最終更新：${updated}` : '';
-    document.getElementById('goal-target').textContent = `目標 ${target.toLocaleString()} 回まであと ${remain.toLocaleString()} 回！`;
-    document.getElementById('goal-pct').textContent = `${pct}%`;
-    document.getElementById('goal-remain').textContent = `あと ${remain.toLocaleString()} 回`;
-
-    // バーアニメーション
-    setTimeout(() => {
-      document.getElementById('goal-bar').style.width = pct + '%';
-    }, 300);
-
-    // 達成演出
-    if (pct >= 100) {
-      document.getElementById('goal-complete').style.display = 'block';
-      launchConfetti();
-    }
-
-  } catch(e) {
-    document.getElementById('goal-updated').textContent = '読み込めませんでした';
+    requestAnimationFrame(function tick(now) {
+      const p = Math.min(Math.max(now - start, 0) / 1800, 1);
+      show(Math.round((1 - Math.pow(1 - p, 3)) * current));
+      if (p < 1) requestAnimationFrame(tick);
+    });
+  }
+  if (done) {
+    $('goal-complete').style.display = 'block';
+    launchConfetti();
   }
 }
 
@@ -2736,54 +2791,19 @@ loadGoal();
 // NEWS LOADER (Google Spreadsheet CSV)
 async function loadNews() {
   const list = document.getElementById('news-list');
-
-  // ★ここにスプレッドシートのCSV公開URLを入れる
-  const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTum36lyYWNpzOeKuPD5ZZPVEyg0GufJJYuKmvH1c-tDuCR6UxRzY14o_hskWrh0dCztOvsRHZM8KYi/pub?output=csv';
-
-  if (SHEET_CSV_URL === 'YOUR_SPREADSHEET_CSV_URL') {
-    list.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-dim);font-size:13px;">スプレッドシートのURLを設定してください</div>';
-    return;
-  }
-
+  const NEWS_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTum36lyYWNpzOeKuPD5ZZPVEyg0GufJJYuKmvH1c-tDuCR6UxRzY14o_hskWrh0dCztOvsRHZM8KYi/pub?output=csv';
   try {
-    // Googleスプレッドシートは直接fetchできる
-    let text = null;
-    try {
-      const res = await fetch(SHEET_CSV_URL);
-      if (res.ok) text = await res.text();
-    } catch(e) {}
-
-    // 直接取得できない場合はプロキシ経由
-    if (!text) {
-      const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(SHEET_CSV_URL)}`);
-      text = await res.text();
-    }
-    if (!text) {
-      const res = await fetch(`https://corsproxy.io/?${encodeURIComponent(SHEET_CSV_URL)}`);
-      text = await res.text();
-    }
-    if (!text) throw new Error('no data');
-    const rows = text.trim().split('\n').slice(1); // 1行目はヘッダーなのでスキップ
-
-    if (!rows.length) throw new Error('no data');
-
-    list.innerHTML = rows.reverse().slice(0, 5).map(row => {
-      const cols = row.split(',');
-      const date  = (cols[0] || '').trim().replace(/"/g, '');
-      const title = (cols[1] || '').trim().replace(/"/g, '');
-      const url   = (cols[2] || '').trim().replace(/"/g, '');
-      if (!title) return '';
-      const tag = url ? `<a href="${url}" target="_blank" class="news-item">` : `<div class="news-item" style="cursor:default;">`;
-      const closeTag = url ? '</a>' : '</div>';
-      return `${tag}
-        <span class="news-date">${date}</span>
-        <span class="news-title">${title}</span>
-        ${url ? '<span class="news-arrow">→</span>' : ''}
-      ${closeTag}`;
-    }).filter(Boolean).join('');
-
-  } catch(e) {
-    list.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-dim);font-size:13px;">お知らせを読み込めませんでした</div>';
+    const rows = await firstValid([NEWS_CSV, viaProxy(NEWS_CSV)], parseCsv);
+    const items = rows.slice(1).filter(r => r[1]).reverse().slice(0, 5); // 1行目は見出し
+    list.innerHTML = items.map(([date, title, link]) => {
+      const url = httpsUrl(link);
+      const body = `<span class="news-date">${escapeHtml(date)}</span><span class="news-title">${escapeHtml(title)}</span>`;
+      return url
+        ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="news-item">${body}<span class="news-arrow">→</span></a>`
+        : `<div class="news-item" style="cursor:default;">${body}</div>`;
+    }).join('') || notice('いまお知らせはありません');
+  } catch (e) {
+    list.innerHTML = notice('お知らせを読み込めませんでした');
   }
 }
 loadNews();
@@ -2792,89 +2812,37 @@ loadNews();
 async function loadBlog() {
   const list = document.getElementById('blog-list');
   const NOTE_RSS = 'https://note.com/bridge_radio2000/rss';
-
-  let result = null;
-
-  // ① rss2json（最も安定）
+  const fromJson = text => {
+    const items = JSON.parse(text).items;
+    if (!items?.length) throw new Error('no items');
+    return items.map(i => ({ title: i.title, link: i.link, date: i.pubDate, text: i.description }));
+  };
+  const fromXml = text => {
+    const items = [...new DOMParser().parseFromString(text, 'text/xml').querySelectorAll('item')];
+    if (!items.length) throw new Error('no items');
+    const get = (i, tag) => i.querySelector(tag)?.textContent || '';
+    return items.map(i => ({ title: get(i, 'title'), link: get(i, 'link'), date: get(i, 'pubDate'), text: get(i, 'description') }));
+  };
   try {
-    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(NOTE_RSS)}&count=5`);
-    const json = await res.json();
-    if (json.items?.length) result = { type: 'json', data: json.items };
-  } catch(e) {}
-
-  // ② allorigins /get（JSONラッパー形式）
-  if (!result) try {
-    const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(NOTE_RSS)}`);
-    const json = await res.json();
-    const doc = new DOMParser().parseFromString(json.contents, 'text/xml');
-    const items = doc.querySelectorAll('item');
-    if (items.length) result = { type: 'xml', data: Array.from(items).slice(0,5) };
-  } catch(e) {}
-
-  // ③ corsproxy.io
-  if (!result) try {
-    const res = await fetch(`https://corsproxy.io/?${encodeURIComponent(NOTE_RSS)}`);
-    const text = await res.text();
-    const doc = new DOMParser().parseFromString(text, 'text/xml');
-    const items = doc.querySelectorAll('item');
-    if (items.length) result = { type: 'xml', data: Array.from(items).slice(0,5) };
-  } catch(e) {}
-
-  // ④ allorigins /raw
-  if (!result) try {
-    const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(NOTE_RSS)}`);
-    const text = await res.text();
-    const doc = new DOMParser().parseFromString(text, 'text/xml');
-    const items = doc.querySelectorAll('item');
-    if (items.length) result = { type: 'xml', data: Array.from(items).slice(0,5) };
-  } catch(e) {}
-
-  // ⑤ rssbridge
-  if (!result) try {
-    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(NOTE_RSS)}&api_key=&count=5&order_by=pubDate`);
-    const json = await res.json();
-    if (json.items?.length) result = { type: 'json', data: json.items };
-  } catch(e) {}
-
-  if (!result) {
-    list.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-dim);font-size:13px;">記事を読み込めませんでした</div>';
-    return;
-  }
-
-  const emojis = ['📝','🎙️','🌉','💭','✨'];
-  if (result.type === 'json') {
-    list.innerHTML = result.data.map((item, i) => {
-      const date = new Date(item.pubDate);
-      const d = `${date.getFullYear()}.${String(date.getMonth()+1).padStart(2,'0')}.${String(date.getDate()).padStart(2,'0')}`;
-      const excerpt = item.description?.replace(/<[^>]+>/g,'').slice(0,60) || '';
-      return `<div class="blog-card" onclick="window.open('${item.link}','_blank')">
-        <div class="blog-thumb">${emojis[i%5]}</div>
+    const rss = encodeURIComponent(NOTE_RSS);
+    const posts = await firstValid([`https://api.rss2json.com/v1/api.json?rss_url=${rss}&count=5`], fromJson)
+      .catch(() => firstValid([viaProxy(NOTE_RSS), `https://corsproxy.io/?${rss}`], fromXml));
+    const emojis = ['📝','🎙️','🌉','💭','✨'];
+    list.innerHTML = posts.slice(0, 5).filter(p => httpsUrl(p.link)).map((p, i) => {
+      const date = new Date(String(p.date).replace(/^(\d+-\d+-\d+) /, '$1T'));
+      const day = isNaN(date) ? '' : `${date.getFullYear()}.${String(date.getMonth()+1).padStart(2,'0')}.${String(date.getDate()).padStart(2,'0')}`;
+      return `<a class="blog-card" href="${escapeHtml(httpsUrl(p.link))}" target="_blank" rel="noopener">
+        <div class="blog-thumb">${emojis[i % 5]}</div>
         <div class="blog-body">
-          <div class="blog-date">${d}</div>
-          <div class="blog-title">${item.title}</div>
-          <div class="blog-excerpt">${excerpt}…</div>
+          <div class="blog-date">${day}</div>
+          <div class="blog-title">${escapeHtml(p.title)}</div>
+          <div class="blog-excerpt">${escapeHtml(plainText(p.text).slice(0, 60))}…</div>
           <div class="blog-more">続きを読む →</div>
         </div>
-      </div>`;
+      </a>`;
     }).join('');
-  } else {
-    list.innerHTML = result.data.map((item, i) => {
-      const title = item.querySelector('title')?.textContent || '';
-      const link = item.querySelector('link')?.textContent || '#';
-      const pubDate = item.querySelector('pubDate')?.textContent || '';
-      const desc = item.querySelector('description')?.textContent?.replace(/<[^>]+>/g,'').slice(0,60) || '';
-      const date = new Date(pubDate);
-      const d = `${date.getFullYear()}.${String(date.getMonth()+1).padStart(2,'0')}.${String(date.getDate()).padStart(2,'0')}`;
-      return `<div class="blog-card" onclick="window.open('${link}','_blank')">
-        <div class="blog-thumb">${emojis[i%5]}</div>
-        <div class="blog-body">
-          <div class="blog-date">${d}</div>
-          <div class="blog-title">${title}</div>
-          <div class="blog-excerpt">${desc}…</div>
-          <div class="blog-more">続きを読む →</div>
-        </div>
-      </div>`;
-    }).join('');
+  } catch (e) {
+    list.innerHTML = notice('記事を読み込めませんでした。下の「noteをもっと見る」から読めます。');
   }
 }
 loadBlog();
@@ -2886,66 +2854,36 @@ const obs = new IntersectionObserver(entries => {
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
 // EPISODE LOADER (iTunes API → Apple Podcast直リンク)
+// 最新回はページ作成時に書き込み済み。より新しい回があれば差し替え、取れなければそのまま残す
 async function loadEpisodes() {
   const list = document.getElementById('ep-list');
-  const SHOW_ID = '1864707587';
-  const APPLE_SHOW = 'https://podcasts.apple.com/jp/podcast/%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%E3%83%A9%E3%82%B8%E3%82%AA-00s/id' + SHOW_ID;
-
-  function renderItems(items) {
-    list.innerHTML = items.map((item, i) => {
-      const num = String(items.length - i).padStart(2, '0');
-      const link = item.trackViewUrl || APPLE_SHOW;
-      const title = item.trackName || '';
-      const durMs = item.trackTimeMillis || 0;
-      const durMin = durMs ? Math.round(durMs / 60000) + ' MIN' : '';
-      const date = new Date(item.releaseDate || '');
-      const dow = isNaN(date) ? '' : ['SUN','MON','TUE','WED','THU','FRI','SAT'][date.getDay()];
-      const meta = [dow, durMin].filter(Boolean).join(' · ');
-      return `<div class="ep-item" onclick="window.open('${link}','_blank')">
-        <div class="ep-info"><div class="ep-title">${title}</div><div class="ep-meta">${meta}</div></div>
-        <div class="ep-play">▶</div>
-      </div>`;
-    }).join('');
-  }
-
+  const own = new Map([...list.querySelectorAll('[data-id]')].map(a => [a.dataset.id, a.getAttribute('href')]));
   try {
-    // iTunes Search API でエピソード一覧取得（Apple Podcastの直リンク付き）
-    const url = `https://itunes.apple.com/lookup?id=${SHOW_ID}&media=podcast&entity=podcastEpisode&limit=7&country=jp`;
-    const res = await fetch(url);
-    const data = await res.json();
-    // results[0]はショー情報なのでスキップ
-    const episodes = data.results.filter(r => r.kind === 'podcast-episode').slice(0, 6);
-    if (!episodes.length) throw new Error('no episodes');
-    renderItems(episodes);
-  } catch(e) {
-    // フォールバック：RSS経由
-    try {
-      const RSS = 'https://anchor.fm/s/10b7b57e4/podcast/rss';
-      const r = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS)}&count=6`);
-      const d = await r.json();
-      if (!d.items?.length) throw new Error('no items');
-      list.innerHTML = d.items.map((item, i) => {
-        const num = String(d.items.length - i).padStart(2, '0');
-        const dur = item.itunes_duration ? (() => { const s = String(item.itunes_duration).split(':'); return `${parseInt(s[s.length-2]||0)} MIN`; })() : '';
-        const date = new Date(item.pubDate);
-        const dow = ['SUN','MON','TUE','WED','THU','FRI','SAT'][date.getDay()];
-        const meta = [dow, dur].filter(Boolean).join(' · ');
-        return `<div class="ep-item" onclick="window.open('${APPLE_SHOW}','_blank')">
-          <div class="ep-info"><div class="ep-title">${item.title}</div><div class="ep-meta">${meta}</div></div>
-          <div class="ep-play">▶</div>
-        </div>`;
-      }).join('');
-    } catch(e2) {
-      list.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-dim);font-size:13px;">エピソードを読み込めませんでした</div>';
-    }
-  }
+    const episodes = await firstValid(['https://itunes.apple.com/lookup?id=1864707587&media=podcast&entity=podcastEpisode&limit=7&country=jp'], text => {
+      const items = JSON.parse(text).results.filter(r => r.kind === 'podcast-episode' && r.trackName && httpsUrl(r.trackViewUrl));
+      if (!items.length) throw new Error('no episodes');
+      return items.slice(0, 6);
+    });
+    if (episodes.every(ep => own.has(ep.episodeGuid))) return;
+    list.innerHTML = episodes.map(ep => {
+      const at = new Date(Date.parse(ep.releaseDate) + 9 * 3600000); // 日本時間
+      const min = Math.round(ep.trackTimeMillis / 60000);
+      const meta = [isNaN(at) ? '' : at.toISOString().slice(0, 10).replace(/-/g, '.'), min ? min + ' MIN' : ''].filter(Boolean).join(' · ');
+      const page = own.get(ep.episodeGuid);
+      const link = page ? `href="${escapeHtml(page)}"` : `href="${escapeHtml(httpsUrl(ep.trackViewUrl))}" target="_blank" rel="noopener"`;
+      return `<a class="ep-item" ${link}>
+        <div class="ep-info"><div class="ep-title">${escapeHtml(ep.trackName)}</div><div class="ep-meta">${meta}</div></div>
+        <div class="ep-play">▶</div>
+      </a>`;
+    }).join('');
+  } catch (e) {}
 }
 loadEpisodes();
 
 // PWA: Service Worker 登録
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {});
   });
 }
 
@@ -2996,15 +2934,17 @@ document.addEventListener('click', (e) => {
     { emoji: '🐰', name: 'はぎ', speed: 1.3 },
     { emoji: '🦚', name: 'りゅう', speed: 1.1 },
     { emoji: '🐺', name: 'れお', speed: 0.9 },
+    { emoji: '🦥', name: 'むさし', speed: 0.5 },
   ];
 
   const hour = new Date().getHours();
   const isSleepTime = hour >= 0 && hour < 6;
 
   const container = document.createElement('div');
+  container.className = 'walkers';
   container.style.cssText = `
     position: fixed;
-    bottom: 72px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
     left: 0; right: 0;
     height: 48px;
     pointer-events: none;
@@ -3012,6 +2952,8 @@ document.addEventListener('click', (e) => {
     overflow: hidden;
   `;
   document.body.appendChild(container);
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   members.forEach((m, i) => {
     const el = document.createElement('div');

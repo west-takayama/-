@@ -1,44 +1,34 @@
-const CACHE_NAME = 'bridge-radio-v2';
-const ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/icon-192.png'
-];
+// 画面は常に最新を取りに行き、圏外のときだけ保存版を出す。
+// 外部データや画像には手を出さない（失敗を成功に見せないため）。
+const CACHE_NAME = 'bridge-radio-v3';
+const HOME = '/index.html';
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME)
+      .then(cache => cache.add(new Request(HOME, { cache: 'reload' })))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k.startsWith('bridge-radio-') && k !== CACHE_NAME).map(k => caches.delete(k)))
-    )
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('bridge-radio-') && k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', e => {
-  // APIリクエストはキャッシュしない
-  if (e.request.url.includes('itunes.apple.com') ||
-      e.request.url.includes('rss2json') ||
-      e.request.url.includes('note.com')) {
-    return;
-  }
-
+  if (e.request.mode !== 'navigate') return;
   e.respondWith(
-    caches.match(e.request).then(cached => {
-      if (cached) return cached;
-      return fetch(e.request).then(response => {
-        if (!response || response.status !== 200 || response.type !== 'basic') {
-          return response;
-        }
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(e.request, clone));
-        return response;
-      }).catch(() => caches.match('/index.html'));
-    })
+    fetch(e.request).then(res => {
+      const path = new URL(e.request.url).pathname;
+      if (res.ok && (path === '/' || path === HOME)) {
+        const copy = res.clone();
+        e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(HOME, copy)));
+      }
+      return res;
+    }).catch(() => caches.match(HOME))
   );
 });
