@@ -90,6 +90,9 @@ class SiteTest(unittest.TestCase):
         self.assertFalse([p for p in ROOT.rglob('*') if p.suffix in ('.mp3', '.zip') and '.git' not in p.parts])
         self.assertFalse(re.findall(r'yu\d\.mp3|new Audio|AudioContext|castVote|総投票数|letterTarget', HOME))
         self.assertNotIn('毎週水曜', HOME)
+        self.assertNotIn('25歳', HOME)
+        self.assertNotIn('ホストの年齢', HOME)
+        self.assertIn('© 2025–2026 BRIDGE RADIO 00S', HOME)
         self.assertEqual(HOME.count('id="letter-to"'), 1)
         self.assertIn('<input type="hidden" id="letter-to" value="みんなへ">', HOME)
 

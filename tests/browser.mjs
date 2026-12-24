@@ -56,7 +56,7 @@ const tests = {
     const page = await open();
     await page.evaluate(() => { window.opened = []; window.open = u => { window.opened.push(u); }; });
     const ids = await page.evaluate(() => Object.keys(profiles));
-    assert.equal(ids.length, 13);
+    assert.equal(ids.length, 14);
     for (const id of [null, ...ids]) {
       if (id) {
         await page.evaluate(i => { switchPageById('cast'); openProfile(i); }, id);
@@ -139,7 +139,7 @@ const tests = {
     assert.equal(await page.locator('#profileModal.open').count(), 0);
     assert.equal(await page.evaluate(() => document.activeElement.className), 'cast-card2');
   },
-  async 'キャスト13人の絵と名前が、一覧・紹介・ホームで一致する'() {
+  async 'キャスト14人の絵と名前が、一覧・紹介・ホームで一致する'() {
     const page = await open();
     const r = await page.evaluate(() => Object.entries(profiles).map(([id, p]) => {
       switchPageById('cast');
